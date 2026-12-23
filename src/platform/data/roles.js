@@ -1,0 +1,191 @@
+/* ==========================================================================
+   communX — Confirmed 11-Role Definitions & UI Navigation Access Maps
+   Synchronized 1:1 with supabase/seed.sql (public.roles).
+   NOTE: UI visibility is advisory only. Real authorization is enforced by
+   PostgreSQL Row Level Security (RLS) and SECURITY DEFINER RPCs.
+   ========================================================================== */
+
+export const ALL_MEMBER_SECTIONS = [
+  'overview',
+  'profile',
+  'membership',
+  'directory',
+  'events',
+  'projects',
+  'departments',
+  'volunteering',
+  'notifications',
+  'documents',
+  'settings',
+];
+
+export const ALL_ADMIN_SECTIONS = [
+  'overview',
+  'members',
+  'verification',
+  'roles',
+  'departments',
+  'projects',
+  'events',
+  'announcements',
+  'finance',
+  'reports',
+  'settings',
+];
+
+export const ROLES = [
+  {
+    id: 'super_admin',
+    label: 'Super Admin',
+    shortLabel: 'Super Admin',
+    tier: 'Administration',
+    summary: 'Full governance, role management, verification, and audit oversight.',
+    canAccessAdmin: true,
+    adminSections: ALL_ADMIN_SECTIONS,
+    focusNote: 'Full administrative access scope (enforced server-side by RLS).',
+  },
+  {
+    id: 'admin',
+    label: 'Admin',
+    shortLabel: 'Admin',
+    tier: 'Administration',
+    summary: 'Operational administration across members, verification, departments, and communications.',
+    canAccessAdmin: true,
+    adminSections: [
+      'overview',
+      'members',
+      'verification',
+      'roles',
+      'departments',
+      'projects',
+      'events',
+      'announcements',
+      'finance',
+      'reports',
+      'settings',
+    ],
+    focusNote: 'Administrative oversight (cannot assign or revoke admin or super_admin).',
+  },
+  {
+    id: 'membership_manager',
+    label: 'Membership Manager',
+    shortLabel: 'Membership Mgr',
+    tier: 'Leadership',
+    summary: 'Reviews membership verification requests and manages member records.',
+    canAccessAdmin: true,
+    adminSections: ['overview', 'members', 'verification', 'departments', 'reports'],
+    focusNote: 'Scoped to member records and verification queue.',
+  },
+  {
+    id: 'finance_manager',
+    label: 'Finance Manager',
+    shortLabel: 'Finance Mgr',
+    tier: 'Leadership',
+    summary: 'Scoped access to finance documents and future financial records.',
+    canAccessAdmin: true,
+    adminSections: ['overview', 'finance', 'reports'],
+    focusNote: 'Scoped to finance and reporting views.',
+  },
+  {
+    id: 'department_head',
+    label: 'Department Head',
+    shortLabel: 'Dept. Head',
+    tier: 'Operations',
+    summary: 'Manages assigned department details, members view, and department announcements.',
+    canAccessAdmin: true,
+    adminSections: ['overview', 'members', 'departments', 'projects', 'events', 'announcements'],
+    focusNote: 'Scoped to assigned department coordination.',
+  },
+  {
+    id: 'project_coordinator',
+    label: 'Project Coordinator',
+    shortLabel: 'Project Coord',
+    tier: 'Operations',
+    summary: 'Scoped operations workspace prepared for future projects.',
+    canAccessAdmin: true,
+    adminSections: ['overview', 'projects', 'announcements'],
+    focusNote: 'Prepared for future project management workflows.',
+  },
+  {
+    id: 'events_coordinator',
+    label: 'Events Coordinator',
+    shortLabel: 'Events Coord',
+    tier: 'Operations',
+    summary: 'Scoped operations workspace prepared for future events.',
+    canAccessAdmin: true,
+    adminSections: ['overview', 'events', 'announcements'],
+    focusNote: 'Prepared for future event coordination workflows.',
+  },
+  {
+    id: 'communications_manager',
+    label: 'Communications Manager',
+    shortLabel: 'Comms Mgr',
+    tier: 'Operations',
+    summary: 'Creates and publishes announcements and manages identity documents.',
+    canAccessAdmin: true,
+    adminSections: ['overview', 'announcements', 'reports'],
+    focusNote: 'Scoped to announcements and identity communications.',
+  },
+  {
+    id: 'volunteer_coordinator',
+    label: 'Volunteer Coordinator',
+    shortLabel: 'Volunteer Coord',
+    tier: 'Operations',
+    summary: 'Scoped operations workspace prepared for future volunteering coordination.',
+    canAccessAdmin: true,
+    adminSections: ['overview', 'events', 'projects', 'announcements'],
+    focusNote: 'Prepared for future volunteering coordination.',
+  },
+  {
+    id: 'verified_alumni',
+    label: 'Verified Alumni',
+    shortLabel: 'Verified Alumni',
+    tier: 'Community',
+    summary: 'Approved member with access to the opted-in member directory and verified documents.',
+    canAccessAdmin: false,
+    adminSections: [],
+    focusNote: 'Member Dashboard with verified directory and document access.',
+  },
+  {
+    id: 'alumni_member',
+    label: 'Alumni Member',
+    shortLabel: 'Alumni Member',
+    tier: 'Community',
+    summary: 'Default registration role while membership verification is pending.',
+    canAccessAdmin: false,
+    adminSections: [],
+    focusNote: 'Default role — pending membership approval before directory access.',
+  },
+];
+
+export function getRoleById(roleId) {
+  return ROLES.find((r) => r.id === roleId) || ROLES[ROLES.length - 1]; // fallback: alumni_member
+}
+
+export const MEMBER_NAV_ITEMS = [
+  { id: 'overview', label: 'Overview', group: 'Core' },
+  { id: 'profile', label: 'My Profile', group: 'Core' },
+  { id: 'membership', label: 'My Membership', group: 'Core' },
+  { id: 'directory', label: 'Member Directory', group: 'Community' },
+  { id: 'events', label: 'Events', group: 'Community' },
+  { id: 'projects', label: 'Projects & Initiatives', group: 'Community' },
+  { id: 'departments', label: 'Departments', group: 'Community' },
+  { id: 'volunteering', label: 'Volunteering', group: 'Community' },
+  { id: 'notifications', label: 'Notifications', group: 'Workspace' },
+  { id: 'documents', label: 'Documents', group: 'Workspace' },
+  { id: 'settings', label: 'Settings', group: 'Workspace' },
+];
+
+export const ADMIN_NAV_ITEMS = [
+  { id: 'overview', label: 'Overview', group: 'Overview' },
+  { id: 'members', label: 'Members', group: 'Directory' },
+  { id: 'verification', label: 'Membership Verification', group: 'Directory' },
+  { id: 'roles', label: 'Roles & Permissions', group: 'Governance' },
+  { id: 'departments', label: 'Departments', group: 'Governance' },
+  { id: 'projects', label: 'Projects', group: 'Operations' },
+  { id: 'events', label: 'Events', group: 'Operations' },
+  { id: 'announcements', label: 'Announcements', group: 'Operations' },
+  { id: 'finance', label: 'Finance', group: 'Records' },
+  { id: 'reports', label: 'Reports', group: 'Records' },
+  { id: 'settings', label: 'Settings', group: 'Records' },
+];

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   communX — Centralized Brand Design Tokens
+   Official colour palette, typography system, spacing rhythm & motion curves.
+   ========================================================================== */
+
+:root {
+  /* Official communX Logo Colour System */
+  --color-ivory: #faf9fc;        /* Soft White — Primary light background */
+  --color-forest: #60018a;       /* Royal Purple — Dominant brand colour */
+  --color-forest-deep: #460166;  /* Deep Royal Purple — Footer & dark anchor */
+  --color-sage: #f72b84;         /* Vibrant Pink — Secondary accent & hover */
+  --color-soft-sage: #f2eaf7;    /* Pale Lavender — Secondary light surfaces */
+  --color-champagne: #fea305;    /* Golden Orange — Emphasis & decorative detail */
+  --color-charcoal: #26212b;     /* Dark Charcoal — Body & secondary text */
+  --color-light-pink: #fff0f6;   /* Light Pink — Subtle accent surface */
+  --color-light-golden: #fff5e2; /* Light Golden — Subtle emphasis surface */
+
+  /* Backward-compatible semantic aliases (preserves all existing rules) */
+  --color-obsidian: var(--color-forest);
+  --color-slate: #26212b;
+  --color-graphite: var(--color-charcoal);
+  --color-pewter: #716b78;       /* Muted Text */
+  --color-stone: var(--color-soft-sage);
+  --color-bone: #ffffff;         /* Pure White */
+  --color-accent: var(--color-champagne);
+
+  /* Architectural Hairlines */
+  --rule-dark: rgba(255, 255, 255, 0.16);
+  --rule-dark-strong: rgba(254, 163, 5, 0.52);
+  --rule-light: #e9e2ed;         /* Subtle Border */
+  --rule-light-strong: rgba(96, 1, 138, 0.28);
+
+  /* Semantic Surfaces & Accessible Contrast Pairs */
+  --surface-dark: var(--color-forest);
+  --surface-light: var(--color-ivory);
+  --surface-stone: var(--color-soft-sage);
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: rgba(250, 249, 252, 0.78);
+  --ink-on-light: var(--color-forest);
+  --ink-on-light-muted: var(--color-charcoal);
+
+  /* Official communX Typography Families */
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Fluid Type Scale (tuned for DM Serif Display & Manrope proportions) */
+  --text-wordmark: clamp(3.5rem, 15.5vw, 15.5rem);
+  --text-footer-mark: clamp(3.3rem, 16.5vw, 17.5rem);
+  --text-display-xl: clamp(2.8rem, 8.2vw, 8.4rem);
+  --text-display-lg: clamp(2.35rem, 5.8vw, 5.9rem);
+  --text-display-md: clamp(1.75rem, 3.5vw, 3.45rem);
+  --text-display-sm: clamp(1.25rem, 2vw, 2rem);
+  --text-lead: clamp(1.1rem, 1.48vw, 1.48rem);
+  --text-serif-accent: clamp(1.35rem, 2.2vw, 2.3rem);
+  --text-body: clamp(0.95rem, 1.02vw, 1.05rem);
+  --text-nav: 0.76rem;
+  --text-label: 0.6875rem;
+  --text-caption: 0.78rem;
+
+  /* Tracking & Leading (calibrated for crisp editorial serifs) */
+  --tracking-tightest: -0.035em;
+  --tracking-tight: -0.024em;
+  --tracking-snug: -0.014em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.1em;
+  --tracking-widest: 0.16em;
+
+  --leading-none: 0.9;
+  --leading-display: 0.96;
+  --leading-heading: 1.08;
+  --leading-snug: 1.28;
+  --leading-body: 1.65;
+
+  /* Layout & Spacing (preserved from Phase 1) */
+  --gutter: clamp(1.25rem, 3.4vw, 3.75rem);
+  --section-pad-y: clamp(5rem, 11vw, 11rem);
+  --section-pad-y-tight: clamp(3.5rem, 7vw, 7rem);
+  --nav-height: 4.5rem;
+  --max-width: 112rem;
+
+  /* Motion Curves (preserved from Phase 1) */
+  --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-layers */
+  --z-footer: 1;
+  --z-main: 10;
+  --z-nav: 100;
+  --z-drawer: 200;
+  --z-menu: 300;
+  --z-preloader: 500;
+  --z-cursor: 600;
+}
